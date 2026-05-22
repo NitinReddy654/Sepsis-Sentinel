@@ -491,24 +491,6 @@ class TestTFTEncoderRealImplementation:
         assert not torch.allclose(static_inputs['demographics'].grad, torch.zeros_like(static_inputs['demographics'].grad))
         assert not torch.allclose(temporal_inputs['vitals'].grad, torch.zeros_like(temporal_inputs['vitals'].grad))
         
-        # Test with mixed values
-        mixed_features = torch.cat([large_features, small_features], dim=0)
-        
-        with patch('models.tft_encoder.TFTEncoder') as MockTFT:
-            model = MockTFT()
-            
-            # Mock stable output
-            stable_output = torch.randn(batch_size * 2, 128)
-            model.forward.return_value = stable_output
-            
-            # Test with extreme values
-            static_features = torch.randn(batch_size * 2, 8)
-            output = model.forward(mixed_features, static_features)
-            
-            # Check output is finite
-            assert torch.isfinite(output).all()
-            assert not torch.isnan(output).any()
-    
     @pytest.mark.parametrize("dropout_rate", [0.0, 0.1, 0.3, 0.5])
     def test_tft_dropout_rates(self, dropout_rate):
         """Test TFT with different dropout rates."""
