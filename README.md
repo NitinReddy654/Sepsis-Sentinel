@@ -24,6 +24,7 @@ This repository does not include PHI, MIMIC-IV data, trained checkpoints, or cli
 - [Inference And Serving](#inference-and-serving)
 - [Configuration](#configuration)
 - [Data And Privacy](#data-and-privacy)
+- [Project Timeline](#project-timeline)
 - [Development Workflow](#development-workflow)
 - [Roadmap](#roadmap)
 - [License](#license)
@@ -295,6 +296,12 @@ Primary configuration files:
 - The repository intentionally tracks only synthetic sample data.
 - `configs/infer.yaml` includes PHI masking fields such as `patient_id`, `mrn`, `name`, and `dob` for downstream deployment hardening.
 - This project is not a medical device and is not clinically validated. It is for engineering demonstration and research workflow design.
+
+## Project Timeline
+
+- August-December 2023: Initial research, problem framing, prototype design, and architecture exploration.
+- 2024-2025: Continued local development of model components, ETL scaffolding, dashboard workflows, and deployment structure.
+- May 2026: Public repository cleanup, documentation pass, and GitHub release.
 
 ## Development Workflow
 
