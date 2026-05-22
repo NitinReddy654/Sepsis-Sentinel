@@ -409,16 +409,18 @@ class TestFusionHead:
             hidden_dims=[64, 16],
             dropout=0.1
         )
+        fusion_head.eval()
         
         # Test different batch sizes
-        for batch_size in [1, 4, 8, 16]:
-            tft_features = torch.randn(batch_size, tft_dim)
-            gnn_features = torch.randn(batch_size, gnn_dim)
-            
-            outputs = fusion_head(tft_features, gnn_features)
-            
-            assert outputs['logits'].shape == (batch_size,)
-            assert outputs['probabilities'].shape == (batch_size,)
+        with torch.no_grad():
+            for batch_size in [1, 4, 8, 16]:
+                tft_features = torch.randn(batch_size, tft_dim)
+                gnn_features = torch.randn(batch_size, gnn_dim)
+
+                outputs = fusion_head(tft_features, gnn_features)
+
+                assert outputs['logits'].shape == (batch_size,)
+                assert outputs['probabilities'].shape == (batch_size,)
     
     def test_fusion_head_numerical_stability(self):
         """Test FusionHead numerical stability with extreme values."""

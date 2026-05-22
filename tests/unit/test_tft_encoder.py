@@ -364,6 +364,7 @@ class TestTFTEncoderRealImplementation:
             num_heads=4,
             seq_len=seq_len
         )
+        model.eval()
         
         # Create inputs
         static_inputs = {
